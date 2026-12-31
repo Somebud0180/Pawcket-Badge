@@ -53,9 +53,8 @@ struct GridBadgeView: View {
                 
                 Spacer()
             }
-            .padding(.top, topPadding)
-            .padding()
-            .ignoresSafeArea(.all, edges: .top)
+            .safeAreaPadding(.top, topPadding)
+            .padding(.horizontal)
             .background(
                 Image("KrashBG")
                     .resizable()
@@ -63,6 +62,7 @@ struct GridBadgeView: View {
                     .blur(radius: 44, opaque: true)
                     .ignoresSafeArea(.all)
             )
+            .ignoresSafeArea(.all, edges: .top)
             .toolbar(navigationBarVisibility, for: .navigationBar)
             .toolbar() {
                 Button("Lock Screen", systemImage: "lock", action: {
