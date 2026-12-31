@@ -10,6 +10,15 @@
       "Base",
     ],
   },
+  "packages": [
+    {
+      "kind": "remote",
+      "repository": "https://github.com/nikstar/VariableBlur",
+      "version": {
+        "up-to-next-major-version": "1.0.0",
+      },
+    },
+  ],
   "files": [
     { "kind": "folder", "path": "Pawcket Badge", "target-membership": [ "Pawcket Badge" ] },
     {
@@ -30,6 +39,13 @@
         "compile-sources",
         "frameworks",
         "resources",
+      ],
+      "package-product-members": [
+        {
+          "package": "VariableBlur",
+          "product-name": "VariableBlur",
+          "build-phase": { "build-phase": "frameworks" },
+        },
       ],
       "build-settings": {
         "ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME": "AccentColor",
@@ -61,13 +77,16 @@
         "REGISTER_APP_GROUPS": "YES",
         "SDKROOT": "auto",
         "STRING_CATALOG_GENERATE_SYMBOLS": "YES",
-        "SUPPORTED_PLATFORMS": "iphoneos iphonesimulator macosx xros xrsimulator",
+        "SUPPORTED_PLATFORMS": "iphoneos iphonesimulator",
+        "SUPPORTS_MACCATALYST": "NO",
+        "SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD": "YES",
+        "SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD": "YES",
         "SWIFT_APPROACHABLE_CONCURRENCY": "YES",
         "SWIFT_DEFAULT_ACTOR_ISOLATION": "MainActor",
         "SWIFT_EMIT_LOC_STRINGS": "YES",
         "SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY": "YES",
         "SWIFT_VERSION": "5.0",
-        "TARGETED_DEVICE_FAMILY": "1,2,7",
+        "TARGETED_DEVICE_FAMILY": "1,2",
         "XROS_DEPLOYMENT_TARGET": "$(RECOMMENDED_XROS_DEPLOYMENT_TARGET)",
       },
     },
