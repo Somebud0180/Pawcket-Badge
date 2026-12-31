@@ -8,21 +8,25 @@
 import SwiftUI
 import VariableBlur
 
-struct BadgeView: View {
-    @State private var navigationBarVisibility: Visibility = .hidden
+struct ImmersiveBadgeView: View {
+    @State private var navigationBarVisibility: Visibility = .visible
     
     var body: some View {
         var topPadding: CGFloat = navigationBarVisibility == .hidden ? 48 : 88
         
         NavigationView {
-            VStack {
-                Text("Krash")
-                    .font(.system(size: 102, weight: .heavy, design: .rounded))
-                    .foregroundStyle(.white)
-                    .animation(.smooth(duration: 0.4), value: navigationBarVisibility)
+            VStack(spacing: 16) {
+                VStack(spacing: -12) {
+                    Text("Krash")
+                        .font(.system(size: 102, weight: .heavy, design: .rounded))
+                        .foregroundStyle(.white)
+                    
+                    Text("The Tiger Shark")
+                        .font(.system(size: 32, weight: .semibold, design: .rounded))
+                        .foregroundStyle(.white)
+                }
                 
                 Spacer()
-                    .animation(.smooth(duration: 0.4), value: navigationBarVisibility)
             }
             .safeAreaPadding(.top, topPadding)
             .background(
@@ -31,7 +35,7 @@ struct BadgeView: View {
                     .scaledToFill()
                     .overlay(alignment: .top) {
                         VariableBlurView(maxBlurRadius: 12, direction: .blurredTopClearBottom)
-                            .frame(height: 128 + topPadding)
+                            .frame(height: 172 + topPadding)
                     }
             )
             .ignoresSafeArea(.all)
@@ -52,5 +56,5 @@ struct BadgeView: View {
 }
 
 #Preview {
-    BadgeView()
+    ImmersiveBadgeView()
 }
