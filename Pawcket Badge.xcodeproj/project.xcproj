@@ -17,6 +17,12 @@
       "version": {
         "up-to-next-major-version": "1.0.0",
       },
+    }, {
+      "kind": "remote",
+      "repository": "https://github.com/edwardsanchez/sf-giant.git",
+      "version": {
+        "up-to-next-major-version": "1.2.0",
+      },
     },
   ],
   "files": [
@@ -35,6 +41,9 @@
       "id": "000000000000000100000000",
       "product": "Products/Pawcket Badge.app",
       "product-type": "application",
+      "dependencies": [
+        { "kind": "package", "package": "sf-giant", "product-name": "SFGiantBaker", "product-type": "build-tool-plugin" },
+      ],
       "build-phases": [
         "compile-sources",
         "frameworks",
@@ -44,6 +53,14 @@
         {
           "package": "VariableBlur",
           "product-name": "VariableBlur",
+          "build-phase": { "build-phase": "frameworks" },
+        }, {
+          "package": "sf-giant",
+          "product-name": "SFGiant",
+          "build-phase": { "build-phase": "frameworks" },
+        }, {
+          "package": "sf-giant",
+          "product-name": "SFGiantRoundedFont",
           "build-phase": { "build-phase": "frameworks" },
         },
       ],

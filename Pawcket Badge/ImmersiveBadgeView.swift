@@ -7,6 +7,7 @@
 
 import SwiftUI
 import VariableBlur
+import SFGiant
 
 struct ImmersiveBadgeView: View {
     @State private var navigationBarVisibility: Visibility = .visible
@@ -15,20 +16,59 @@ struct ImmersiveBadgeView: View {
         var topPadding: CGFloat = navigationBarVisibility == .hidden ? 48 : 88
         
         NavigationView {
-            VStack(spacing: 16) {
-                VStack(spacing: -12) {
-                    Text("Krash")
-                        .font(.system(size: 102, weight: .heavy, design: .rounded))
-                        .foregroundStyle(.white)
+            GeometryReader { proxy in
+                VStack(spacing: 16) {
+                    VStack(spacing: -12) {
+                        Text("Krash")
+                            .font(.system(size: 102, weight: .heavy, design: .rounded))
+                            .foregroundStyle(.white)
+                        
+                        Text("The Tiger Shark")
+                            .font(.system(size: 32, weight: .semibold, design: .rounded))
+                            .foregroundStyle(.white)
+                    }
                     
-                    Text("The Tiger Shark")
-                        .font(.system(size: 32, weight: .semibold, design: .rounded))
+                    Spacer()
+                    
+                    HStack {
+                        Group {
+                            VStack {
+                                SFGiant(.figure._2.left.holdinghands)
+                                Text("Hugs")
+                            }
+                        }
                         .foregroundStyle(.white)
+                        .padding(12)
+                        .background(
+                            RoundedRectangle(cornerRadius: 12, style: .continuous)
+                                .foregroundStyle(.green)
+                        )
+                        
+                        Group {
+                            VStack {
+                                SFGiant(.figure.seated.side.right.air.distribution.upper)
+                                Text("Uppies")
+                            }
+                        }
+                        .foregroundStyle(.white)
+                        .padding(12)
+                        .background(
+                            RoundedRectangle(cornerRadius: 12, style: .continuous)
+                                .foregroundStyle(.orange)
+                        )
+                    }
+                    .padding(6)
+                    .padding(.horizontal, 6)
+                    .frame(maxWidth: .infinity)
+                    .background(
+                        Capsule(style: .continuous)
+                            .foregroundStyle(.thinMaterial)
+                    )
                 }
-                
-                Spacer()
+                .safeAreaPadding(.top, topPadding)
+                .safeAreaPadding(.bottom, proxy.safeAreaInsets.bottom + 16)
+                .padding(.horizontal)
             }
-            .safeAreaPadding(.top, topPadding)
             .background(
                 Image("KrashBG")
                     .resizable()
