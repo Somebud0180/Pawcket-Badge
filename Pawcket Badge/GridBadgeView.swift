@@ -98,10 +98,12 @@ struct GridBadgeView: View {
                 .ignoresSafeArea(.all, edges: .top)
             }
             .toolbar(navigationBarVisibility, for: .navigationBar)
-            .toolbar() {
-                Button("Lock Screen", systemImage: "lock", action: {
-                    
-                })
+            .toolbar {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button("Lock Screen", systemImage: "lock", action: {
+                        
+                    })
+                }
             }
             .animation(.smooth, value: navigationBarVisibility)
             .onTapGesture(count: 2, perform: {
